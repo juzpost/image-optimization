@@ -10,8 +10,8 @@
     "watch": "tsc -w",
     "test": "jest",
     "cdk": "cdk",
-    "deploy:primary": "npm run build && npm run cdk deploy -- -c S3_IMAGE_BUCKET_NAME='dirtyvocal-assets' --require-approval never",
-    "deploy:stlash": "npm run build && npm run cdk deploy -- -c S3_IMAGE_BUCKET_NAME='stlash-asserts' -c STACK_NAME='ImgTransformationStack-StlashAsserts' --require-approval never",
+    "deploy:primary": "npm run build && npm run cdk deploy -- ImgTransformationStack -c S3_IMAGE_BUCKET_NAME='dirtyvocal-assets' -c CLOUDFRONT_CUSTOM_DOMAIN='images.dirtyvocal.com' -c CLOUDFRONT_CERTIFICATE_ARN='arn:aws:acm:us-east-1:356272970015:certificate/895f459c-e19e-477b-a7ff-b42ba6518d5e' --require-approval never",
+    "deploy:stlash": "npm run build && npm run cdk deploy -- ImgTransformationStack-StlashAsserts -c STACK_NAME='ImgTransformationStack-StlashAsserts' -c S3_IMAGE_BUCKET_NAME='stlash-asserts' -c S3_TRANSFORMED_IMAGE_EXPIRATION_DURATION=900 -c CLOUDFRONT_CUSTOM_DOMAIN='images.stlash.com' -c CLOUDFRONT_CERTIFICATE_ARN='arn:aws:acm:us-east-1:356272970015:certificate/239f103d-ee3c-4e9a-be38-f85efae66a2a' --require-approval never",
     "deploy:new": "npm run build && npm run cdk deploy -- --require-approval never",
     "destroy:stlash": "npm run cdk destroy -- -c STACK_NAME='ImgTransformationStack-StlashAsserts' --force"
   },
@@ -19,14 +19,14 @@
     "@types/jest": "^29.5.11",
     "@types/node": "20.11.2",
     "@types/prettier": "2.7.3",
-    "aws-cdk": "2.1033.0",
+    "aws-cdk": "2.1149.0",
     "jest": "^29.7.0",
     "ts-jest": "^29.1.1",
     "ts-node": "^10.9.2",
     "typescript": "~5.3.3"
   },
   "dependencies": {
-    "aws-cdk-lib": "2.227.0",
+    "aws-cdk-lib": "2.278.0",
     "constructs": "^10.3.0",
     "source-map-support": "^0.5.21"
   }
